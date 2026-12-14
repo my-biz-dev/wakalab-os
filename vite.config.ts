@@ -1,8 +1,9 @@
-import { defineConfig } from 'vite-plus'
+import { defineConfig } from 'vite'
 
-// Repo-wide toolchain config. Today this is the lint ruleset, moved here from `.oxlintrc.json` so
-// there is one place to look: `vp lint` reads it, and `vp check` runs lint without the format step
-// because the tree is not oxfmt-clean.
+// Repo-wide toolchain config. `vp lint` reads the `lint` block via Vite+ config-metadata
+// resolution. Use `defineConfig` from `vite` (not `vite-plus`) so Vitest 4 subprojects do not
+// inherit Vite+ test plugins that assume Vitest 5 (`vitest.viteConfig`); keep Vitest on 4.x until
+// `@cloudflare/vitest-pool-workers` supports Vitest 5.
 export default defineConfig({
   check: {
     // The repo has never been formatted with oxfmt, so `vp check` would report every file. Left off

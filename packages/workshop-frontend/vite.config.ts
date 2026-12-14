@@ -17,7 +17,6 @@ export default defineConfig(({ mode }) => {
     ],
     server: {
       port: 3000,
-      host: true,
       proxy: {
         '/api/client-errors': `http://${backendHost}`,
         '/blueprint-screenshot': `http://${backendHost}`,
